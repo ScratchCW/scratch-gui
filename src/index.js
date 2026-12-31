@@ -13,6 +13,7 @@ import runAddons from './addons/entry';
 import downloadBlob from './lib/download-blob.js';
 import {detectLocale} from './lib/detect-locale';
 import locales from 'scratch-l10n';
+import TWPackagerIntegrationHOC from './lib/tw-packager-integration-hoc.jsx';
 
 const onExportSettings = settings => {
     const blob = new Blob([JSON.stringify(settings)]);
@@ -61,5 +62,6 @@ export {
     runAddons,
     LoadSettings,
     onExportSettings,
-    getInitializedLocales
+    getInitializedLocales,
+    TWPackagerIntegrationHOC
 };

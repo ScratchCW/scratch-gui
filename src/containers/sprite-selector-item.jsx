@@ -154,6 +154,7 @@ class SpriteSelectorItem extends React.PureComponent {
 }
 
 SpriteSelectorItem.propTypes = {
+    canExport: PropTypes.bool,
     // eslint-disable-next-line react/forbid-prop-types
     asset: PropTypes.any,
     costumeURL: PropTypes.string,
@@ -176,6 +177,10 @@ SpriteSelectorItem.propTypes = {
     receivedBlocks: PropTypes.bool.isRequired,
     selected: PropTypes.bool,
     vm: PropTypes.instanceOf(VM).isRequired
+};
+
+SpriteSelectorItem.defaultProps = {
+    canExport: true
 };
 
 const mapStateToProps = (state, {id}) => ({

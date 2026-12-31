@@ -220,6 +220,10 @@ class Interface extends React.Component {
     handleClickLogo () {
         window.location = '/';
     }
+    getParam(key) {
+        const params = new URLSearchParams(new URL(window.location.href).search);
+        return params.get(key); // 不存在返回 null
+    }
     render () {
         if (isInvalidEmbed) {
             return <InvalidEmbed />;
@@ -278,11 +282,11 @@ class Interface extends React.Component {
                         authorId={18}
                         authorUsername="webmaster"
                         basePath="/"
-                        canCreateCopy
+                        canCreateCopy={(()=>{try{return JSON.parse(this.getParam('canSave'));}catch(e){return;}})() ?? true}
                         canCreateNew
                         canEditTitle
-                        canRemix
-                        canSave
+                        canRemix={(()=>{try{return JSON.parse(this.getParam('canRemix'));}catch(e){return;}})() ?? true}
+                        canSave={(()=>{try{return JSON.parse(this.getParam('canSave'));}catch(e){return;}})() ?? true}
                         canShare
                         projectHost={process.env.PROJECT_HOST}
                         onClickLogo={this.handleClickLogo}

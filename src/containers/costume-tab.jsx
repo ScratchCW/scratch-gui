@@ -275,6 +275,7 @@ class CostumeTab extends React.Component {
         })) : [];
         return (
             <AssetPanel
+                canExport={this.props.canExport}
                 buttons={[
                     {
                         title: intl.formatMessage(addLibraryMessage),
@@ -329,6 +330,7 @@ class CostumeTab extends React.Component {
 }
 
 CostumeTab.propTypes = {
+    canExport: PropTypes.bool,
     dispatchUpdateRestore: PropTypes.func,
     editingTarget: PropTypes.string,
     intl: intlShape,

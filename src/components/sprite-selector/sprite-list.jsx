@@ -16,6 +16,7 @@ const ThrottledSpriteSelectorItem = ThrottledPropertyHOC('asset', 500)(SpriteSel
 
 const SpriteList = function (props) {
     const {
+        canExport,
         containerRef,
         editingTarget,
         draggingIndex,
@@ -78,6 +79,7 @@ const SpriteList = function (props) {
                             onRemoveSortable={onRemoveSortable}
                         >
                             <ThrottledSpriteSelectorItem
+                                canExport={canExport}
                                 asset={sprite.costume && sprite.costume.asset}
                                 className={classNames(styles.sprite, {
                                     [styles.raised]: isRaised,
@@ -104,6 +106,7 @@ const SpriteList = function (props) {
 };
 
 SpriteList.propTypes = {
+    canExport: PropTypes.bool,
     containerRef: PropTypes.func,
     draggingIndex: PropTypes.number,
     draggingType: PropTypes.oneOf(Object.keys(DragConstants)),
@@ -133,6 +136,10 @@ SpriteList.propTypes = {
     ordering: PropTypes.arrayOf(PropTypes.number),
     raised: PropTypes.bool,
     selectedId: PropTypes.string
+};
+
+SpriteList.defaultProps = {
+    canExport: true
 };
 
 export default SortableHOC(SpriteList);

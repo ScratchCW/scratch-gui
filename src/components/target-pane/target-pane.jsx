@@ -17,6 +17,7 @@ import styles from './target-pane.css';
  * @returns {React.Component} rendered component
  */
 const TargetPane = ({
+    canExport,
     editingTarget,
     fileInputRef,
     hoveredTarget,
@@ -53,6 +54,7 @@ const TargetPane = ({
     >
 
         <SpriteSelectorComponent
+            canExport={canExport}
             editingTarget={editingTarget}
             hoveredTarget={hoveredTarget}
             raised={raiseSprites}
@@ -126,6 +128,7 @@ const spriteShape = PropTypes.shape({
 });
 
 TargetPane.propTypes = {
+    canExport: PropTypes.bool,
     editingTarget: PropTypes.string,
     extensionLibraryVisible: PropTypes.bool,
     fileInputRef: PropTypes.func,
@@ -159,6 +162,10 @@ TargetPane.propTypes = {
     stage: spriteShape,
     stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,
     vm: PropTypes.instanceOf(VM)
+};
+
+TargetPane.defaultProps = {
+    canExport: true
 };
 
 export default TargetPane;

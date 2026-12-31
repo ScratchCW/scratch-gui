@@ -421,10 +421,11 @@ const GUIComponent = props => {
                                 <TabPanel className={tabClassNames.tabPanel}>
                                     {costumesTabVisible ? <CostumeTab
                                         vm={vm}
+                                        canExport={canSave}
                                     /> : null}
                                 </TabPanel>
                                 <TabPanel className={tabClassNames.tabPanel}>
-                                    {soundsTabVisible ? <SoundTab vm={vm} /> : null}
+                                    {soundsTabVisible ? <SoundTab vm={vm} canExport={canSave} /> : null}
                                 </TabPanel>
                             </Tabs>
                             {backpackVisible ? (
@@ -444,6 +445,7 @@ const GUIComponent = props => {
                                 <TargetPane
                                     stageSize={stageSize}
                                     vm={vm}
+                                    canExport={canSave}
                                 />
                             </Box>
                         </Box>

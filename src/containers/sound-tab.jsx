@@ -226,6 +226,7 @@ class SoundTab extends React.Component {
 
         return (
             <AssetPanel
+                canExport={this.props.canExport}
                 buttons={isSupported ? [{
                     title: intl.formatMessage(messages.addSound),
                     img: addSoundFromLibraryIcon,
@@ -286,6 +287,7 @@ class SoundTab extends React.Component {
 }
 
 SoundTab.propTypes = {
+    canExport: PropTypes.bool,
     dispatchUpdateRestore: PropTypes.func,
     editingTarget: PropTypes.string,
     intl: intlShape,

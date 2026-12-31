@@ -12,6 +12,7 @@ import styles from './selector.css';
 
 const Selector = props => {
     const {
+        canExport,
         buttons,
         containerRef,
         dragType,
@@ -64,6 +65,7 @@ const Selector = props => {
                         onRemoveSortable={onRemoveSortable}
                     >
                         <SpriteSelectorItem
+                            canExport={canExport}
                             asset={item.asset}
                             className={classNames(styles.listItem, {
                                 [styles.placeholder]: isRelevantDrag && index === draggingIndex
@@ -91,6 +93,7 @@ const Selector = props => {
 };
 
 Selector.propTypes = {
+    canExport: PropTypes.bool,
     buttons: PropTypes.arrayOf(PropTypes.shape({
         title: PropTypes.string.isRequired,
         img: PropTypes.string.isRequired,
@@ -113,6 +116,10 @@ Selector.propTypes = {
     onRemoveSortable: PropTypes.func,
     ordering: PropTypes.arrayOf(PropTypes.number),
     selectedItemIndex: PropTypes.number.isRequired
+};
+
+Selector.defaultProps = {
+    canExport: true
 };
 
 export default SortableHOC(Selector);

@@ -42,6 +42,7 @@ const messages = defineMessages({
 
 const SpriteSelectorComponent = function (props) {
     const {
+        canExport,
         editingTarget,
         hoveredTarget,
         intl,
@@ -101,6 +102,7 @@ const SpriteSelectorComponent = function (props) {
             />
 
             <SpriteList
+                canExport={canExport}
                 editingTarget={editingTarget}
                 hoveredTarget={hoveredTarget}
                 items={Object.keys(sprites).map(id => sprites[id])}
@@ -147,6 +149,7 @@ const SpriteSelectorComponent = function (props) {
 };
 
 SpriteSelectorComponent.propTypes = {
+    canExport: PropTypes.bool,
     editingTarget: PropTypes.string,
     hoveredTarget: PropTypes.shape({
         hoveredSprite: PropTypes.string,
@@ -187,6 +190,10 @@ SpriteSelectorComponent.propTypes = {
         })
     }),
     stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired
+};
+
+SpriteSelectorComponent.defaultProps = {
+    canExport: true
 };
 
 export default injectIntl(SpriteSelectorComponent);

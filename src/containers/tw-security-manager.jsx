@@ -30,6 +30,7 @@ const isTrustedExtension = url => (
 
     // For development.
     url.startsWith('http://localhost:8000/') ||
+    url.startsWith('http://localhost:8080/') ||
 
     extensionsTrustedByUser.has(url)
 );

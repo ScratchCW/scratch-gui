@@ -65,7 +65,7 @@ const SpriteSelectorItem = props => (
                         />
                     </MenuItem>
                 ) : null}
-                {props.onExportButtonClick ? (
+                {(props.canExport && props.onExportButtonClick) ? (
                     <MenuItem onClick={props.onExportButtonClick}>
                         <FormattedMessage
                             defaultMessage="export"
@@ -98,6 +98,7 @@ const SpriteSelectorItem = props => (
 );
 
 SpriteSelectorItem.propTypes = {
+    canExport: PropTypes.bool,
     className: PropTypes.string,
     componentRef: PropTypes.func,
     costumeURL: PropTypes.string,
@@ -115,6 +116,10 @@ SpriteSelectorItem.propTypes = {
     onMouseLeave: PropTypes.func,
     preventContextMenu: PropTypes.bool,
     selected: PropTypes.bool.isRequired
+};
+
+SpriteSelectorItem.defaultProps = {
+    canExport: true
 };
 
 export default SpriteSelectorItem;

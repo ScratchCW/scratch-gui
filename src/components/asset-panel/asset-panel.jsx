@@ -20,4 +20,8 @@ AssetPanel.propTypes = {
     ...Selector.propTypes
 };
 
+AssetPanel.defaultProps = {
+    canExport: true
+};
+
 export default AssetPanel;
